@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>星屿票务 | 活动门票预订</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="星屿票务首页">
+        <span class="brand-mark">星</span>
+        <span>星屿票务</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#events">演出</a>
+        <a href="#booking">购票</a>
+        <a href="#support">服务</a>
+      </nav>
+      <a class="header-action" href="#booking">立即订票</a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <img src="assets/hero-ticketing.png" alt="夜晚活动场馆入口和观众检票入场" />
+        <div class="hero-overlay">
+          <p class="eyebrow">精选演出 · 实时余票 · 电子入场</p>
+          <h1 id="hero-title">星屿票务</h1>
+          <p class="hero-copy">
+            从音乐节到剧场首演，快速筛选合适场次，清楚比较票价，并在同一页面完成预订。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#events">浏览活动</a>
+            <a class="secondary-button" href="#booking">查看订单</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-search" aria-label="快速搜索">
+        <label>
+          <span>关键词</span>
+          <input id="keywordInput" type="search" placeholder="搜索艺人、场馆或城市" />
+        </label>
+        <label>
+          <span>城市</span>
+          <select id="cityFilter">
+            <option value="all">全部城市</option>
+            <option value="上海">上海</option>
+            <option value="北京">北京</option>
+            <option value="广州">广州</option>
+            <option value="成都">成都</option>
+          </select>
+        </label>
+        <label>
+          <span>类型</span>
+          <select id="typeFilter">
+            <option value="all">全部类型</option>
+            <option value="演唱会">演唱会</option>
+            <option value="戏剧">戏剧</option>
+            <option value="体育">体育</option>
+            <option value="展览">展览</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="content-section" id="events" aria-labelledby="events-title">
+        <div class="section-heading">
+          <p class="eyebrow">本周热卖</p>
+          <h2 id="events-title">可预订活动</h2>
+        </div>
+        <div class="events-grid" id="eventsGrid"></div>
+      </section>
+
+      <section class="booking-band" id="booking" aria-labelledby="booking-title">
+        <div class="booking-layout">
+          <div class="booking-panel">
+            <div class="section-heading compact">
+              <p class="eyebrow">选择票档</p>
+              <h2 id="booking-title">预订信息</h2>
+            </div>
+            <div class="selected-event" id="selectedEvent"></div>
+            <fieldset class="ticket-options" id="ticketOptions">
+              <legend>票型</legend>
+            </fieldset>
+            <div class="stepper-row">
+              <span>数量</span>
+              <div class="stepper" aria-label="选择票数">
+                <button type="button" id="decreaseQty" aria-label="减少票数">−</button>
+                <output id="quantityOutput">1</output>
+                <button type="button" id="increaseQty" aria-label="增加票数">+</button>
+              </div>
+            </div>
+          </div>
+
+          <form class="checkout-panel" id="checkoutForm">
+            <div class="summary" aria-live="polite">
+              <span>应付金额</span>
+              <strong id="totalPrice">¥0</strong>
+            </div>
+            <label>
+              <span>姓名</span>
+              <input required name="name" autocomplete="name" placeholder="购票人姓名" />
+            </label>
+            <label>
+              <span>手机号</span>
+              <input required name="phone" inputmode="tel" placeholder="用于接收入场短信" />
+            </label>
+            <label>
+              <span>邮箱</span>
+              <input required name="email" type="email" autocomplete="email" placeholder="电子票发送邮箱" />
+            </label>
+            <label class="agreement">
+              <input required type="checkbox" />
+              <span>我已确认场次、票档与入场须知。</span>
+            </label>
+            <button class="primary-button full" type="submit">生成订单</button>
+            <p class="order-message" id="orderMessage"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="content-section services" id="support" aria-labelledby="support-title">
+        <div class="section-heading">
+          <p class="eyebrow">购票服务</p>
+          <h2 id="support-title">清晰、快速、可追踪</h2>
+        </div>
+        <div class="service-grid">
+          <article>
+            <span>01</span>
+            <h3>实时余票</h3>
+            <p>热门票档售罄前同步状态，避免选到不可购买的座位。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>电子入场</h3>
+            <p>订单完成后生成电子票信息，适合手机端快速核验。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>价格透明</h3>
+            <p>票面价、数量和合计金额即时更新，不隐藏关键费用。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 星屿票务</span>
+      <span>演出信息以主办方最终公告为准</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
